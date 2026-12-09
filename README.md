@@ -20,6 +20,7 @@ A sanitized compliance package built against a home network scoped as a mock CUI
 | Incident Response Policy (POL-02) | 3.6, 3.3.1/.2/.7, 3.14.6/.7, 3.8.9 | [`policies/POL-02_Incident_Response_Policy.docx`](policies/POL-02_Incident_Response_Policy.docx) |
 | Configuration Management Policy (POL-03) | 3.4, 3.11.2/.3, 3.14.1/.3 | [`policies/POL-03_Configuration_Management_Policy.docx`](policies/POL-03_Configuration_Management_Policy.docx) |
 | Executive summary & gap analysis memo | — | [`reports/Executive_Summary_Gap_Analysis_Home_GRC_Lab.docx`](reports/Executive_Summary_Gap_Analysis_Home_GRC_Lab.docx) |
+| SOC 2 CC8.1 ↔ 800-171 3.4 Change Management Crosswalk | [`crosswalks/soc2-cc8.1-change-management-crosswalk.md`](crosswalks/soc2-cc8.1-change-management-crosswalk.md) | 3.4.1–3.4.9; SOC 2 CC8.1 (related CC3.4, CC6.8, CC7.1) |
 
 ## Network architecture
 
@@ -48,6 +49,21 @@ Executive Summary ── bottom line, posture, roadmap, decisions requested
 ![POA&M](images/poam.png)
 
 ![POL-01 requirement mapping](images/pol01-mapping.png)
+
+## Update — December 2026: SOC 2 CC8.1 change management crosswalk
+
+This module ties my SOC 2 Type II readiness lab (Vanta trial, Security criterion) back to this 800-171 package. It breaks the CC8.1 Change Management criterion into its 13 points of focus and maps each one to the 800-171 3.4 Configuration Management requirements.
+
+What's in it:
+- Side-by-side view of how SOC 2 and 800-171 test change (period-of-time sampling vs. point-in-time configuration)
+- Crosswalk table: CC8.1 point of focus → 800-171 requirement → evidence an auditor asks for
+- Evidence checklist that serves both frameworks from one folder
+- Type II–style test plan with sample attributes (approval before deploy, segregation of duties, emergency changes)
+- Illustrative gap log and a change-log template
+
+Key point: CC8.1 covers the change *process*. Requirements 3.4.6–3.4.9 (least functionality, ports/services, software allowlisting, user-installed software) have no direct CC8.1 match, so a SOC 2 report alone won't satisfy a CMMC assessor on them.
+
+Status values in the crosswalk are illustrative. See the disclaimer in the file.
 
 ## Current posture (as of 2026-11-25)
 
