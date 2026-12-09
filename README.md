@@ -52,6 +52,8 @@ Executive Summary ── bottom line, posture, roadmap, decisions requested
 
 ## Update — December 2026: SOC 2 CC8.1 change management crosswalk
 
+![SOC 2 CC8.1 and NIST 800-171 3.4 cover](images/cc8.1-cover.png)
+
 This module ties my SOC 2 Type II readiness lab (Vanta trial, Security criterion) back to this 800-171 package. It breaks the CC8.1 Change Management criterion into its 13 points of focus and maps each one to the 800-171 3.4 Configuration Management requirements.
 
 What's in it:
@@ -64,6 +66,14 @@ What's in it:
 Key point: CC8.1 covers the change *process*. Requirements 3.4.6–3.4.9 (least functionality, ports/services, software allowlisting, user-installed software) have no direct CC8.1 match, so a SOC 2 report alone won't satisfy a CMMC assessor on them.
 
 Status values in the crosswalk are illustrative. See the disclaimer in the file.
+
+![Two frameworks, two questions about change](images/cc8.1-frameworks.png)
+
+![CC8.1 to 3.4 crosswalk excerpt](images/cc8.1-crosswalk.png)
+
+![Type II-style test plan](images/cc8.1-testplan.png)
+
+![Illustrative gap log](images/cc8.1-gaplog.png)
 
 ## Current posture (as of 2026-11-25)
 
