@@ -113,9 +113,9 @@ Sample results table (*template*, fill in):
 
 ## 6. Gap log (*illustrative*)
 
-These are example gaps typical of a one-person, flat-network environment. Replace with your own.
+These are example gaps typical of a one-person, flat-network environment. Replace with your own. The last column shows where each item would be tracked once you adopt it; none of these have been added to the lab's POA&M yet.
 
-| ID | Gap | Framework impact | Proposed fix | Feeds |
+| ID | Gap | Framework impact | Proposed fix | Candidate for |
 |---|---|---|---|---|
 | CM-G1 | No change log; changes (firmware, new devices) made ad hoc | CC8.1 points 1, 4, 5; 3.4.3 | Start a simple change log (template below); log every change going forward | POA&M |
 | CM-G2 | Same person requests, approves and implements every change | CC8.1 points 2, 8; 3.4.5 | Compensating control: documented self-review with 24-hour cooling-off for non-emergency changes, plus monthly log review | POA&M, risk register |

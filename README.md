@@ -67,13 +67,15 @@ Key point: CC8.1 covers the change *process*. Requirements 3.4.6–3.4.9 (least 
 
 Status values in the crosswalk are illustrative. See the disclaimer in the file.
 
+Write-up: [Approved Before or After? Mapping SOC 2 Change Management to NIST 800-171](https://medium.com/@rbroad47/approved-before-or-after-mapping-soc-2-change-management-to-nist-800-171-e8a69037c6cc)
+
 ![Two frameworks, two questions about change](images/cc8.1-frameworks.png)
 
 ![CC8.1 to 3.4 crosswalk excerpt](images/cc8.1-crosswalk.png)
 
 ![Type II-style test plan](images/cc8.1-testplan.png)
 
-![Illustrative gap log](images/cc8.1-gaplog.png)
+![Illustrative gap log](images/cc8.1-gap-log.png)
 
 ## Current posture (as of 2026-11-25)
 
