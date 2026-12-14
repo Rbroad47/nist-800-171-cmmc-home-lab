@@ -4,12 +4,13 @@
 **Version:** 1.0, December 2026
 **Assessor:** Russell "Dusty" Broad, CISA, Security+
 **Assessment date:** [YYYY-MM-DD]
-**Status:** Template with illustrative results. Anything in [brackets] is for real data. Scores and gap-log rows marked *illustrative* are examples, not findings from a real review.
+**Status:** Template with illustrative results. Vendor facts in §4 and §6 come from Vanta's public documents as of 2026-12-14 (sources in §4a). Anything still in [brackets] needs data from the trial, the contract or the SOC 2 report itself. Scores and gap-log rows marked *illustrative* are examples, not findings from a real review.
 
-> **Read this first:** This file assesses Vanta *as a vendor* of the mock consulting entity. It does
-> not state facts about Vanta's security program. Every vendor fact (report dates, exceptions,
-> subprocessors, permissions, retention) is left in [brackets] to fill from Vanta's own documents
-> and the trial's integration screens. No customer data, credentials or report contents are
+> **Read this first:** This file assesses Vanta *as a vendor* of the mock consulting entity. Vendor
+> facts are taken only from Vanta's **public** pages (security page, Information Security Addendum,
+> subprocessor list, help center), each cited in §4a. They are what Vanta says about itself, not
+> results I tested or read in its SOC 2 report. Items that need the report, the contract or the trial's
+> own integration screens stay in [brackets]. No customer data, credentials or report contents are
 > reproduced here. A SOC 2 report is usually shared under NDA; summarize it, don't paste it.
 
 ---
@@ -71,18 +72,41 @@ Tiering criteria:
 
 ## 4. Vendor profile: Vanta
 
+Public facts as of 2026-12-14. Source tags like [S1] point to §4a.
+
 | Item | Detail |
 |---|---|
 | Service used | Compliance automation for SOC 2 readiness (trial under the mock consulting entity) |
 | Business purpose | Continuous evidence collection (MFA, encryption, access reviews), policy management, readiness tracking |
-| Contract / terms | [Trial terms / order form; date accepted] |
-| Integrations connected in the lab | [List each one from the trial's integrations page, e.g. identity provider, cloud account, code host, device agent] |
-| Permission granted per integration | [Copy the scope or role name shown at connect time; mark any that are more than read-only] |
+| Contract / terms | [Trial terms / order form; date accepted]. The Information Security Addendum [S2] is part of Vanta's customer terms; confirm it applies to a trial. |
+| Integration access model | Read-only by default, built on least privilege; collects configuration and metadata, not the data inside systems [S4]. Write access only for specific features such as creating remediation tickets, posting notifications or commenting on issues [S5]. |
+| Examples from Vanta's docs | Okta: six read-only API scopes, and Vanta states it makes no writes to Okta [S6]. GitHub: a GitHub App with read-only access by default; read/write is optional and not needed for monitoring [S7]. AWS: an IAM role with the AWS-managed SecurityAudit policy plus a VantaAdditionalPermissions policy that varies with the products enabled [S8]. |
+| Integrations connected in the lab | [List each one from the trial's Integrations page] |
+| Permission granted per integration | [Integrations page → View Details shows the exact permissions [S4]. Copy them here and flag any with write access] |
 | Data the vendor stores | [Evidence screenshots and exports, policy documents, personnel list, device inventory, test results] |
-| Hosting location | [From the vendor's documentation] |
-| Subprocessors | [From the vendor's published subprocessor list; date checked] |
-| Assurance reports available | [SOC 2 Type II, ISO 27001, other, as listed on the vendor's trust center] |
-| Security contact / breach notice | [From the contract or trust center] |
+| Hosting | AWS-managed data centers [S2]. AWS is listed for US, EU or AUS hosting, and MongoDB for database hosting [S3]. An EU data centre option exists [S9]. Lab region: [US / EU / AUS] |
+| Encryption | TLS 1.2+ in transit with HSTS; AES-256 at rest plus field-level encryption for sensitive data; keys in AWS KMS with FIPS 140-2 validated HSMs [S1][S2] |
+| Subprocessors | Published list with 41 entries as of 2026-12-14, including AWS, MongoDB, Cloudflare, Datadog and Snowflake, and AI providers OpenAI, Anthropic, Google and Microsoft [S3]. The page shows no list date or change-notice statement. |
+| Assurance reports available | SOC 2 Type II (Security, Availability, Confidentiality, Processing Integrity); ISO 27001 with 27017/27018; ISO 27701; ISO 42001 [S1][S2]. Reports are on the Trust Center [S1]. Report period and exceptions: [from the report] |
+| Penetration testing | Third party at least annually; Vanta names Doyensec as its preferred partner. Summaries on the Trust Center or on request [S1][S2]. Stated fix times for vulnerabilities affecting customer data: Critical 7 days, High 30, Medium 60, Low 90 [S2]. |
+| Breach notice | Prompt, and within 72 hours of becoming aware of a Security Incident [S2] |
+| Data deletion | Customer instance expunged within 365 days of termination; customer-requested deletions within 30 days. Backups may be kept where law requires [S2]. |
+| Security contact | [Not found on the public pages reviewed. Get it from the contract or the Trust Center] |
+
+### 4a. Sources for vendor facts (accessed 2026-12-14)
+
+- [S1] Vanta, *Security and privacy at Vanta*: https://www.vanta.com/company/security
+- [S2] Vanta, *Information Security Addendum*: https://www.vanta.com/legal/information-security-addendum
+- [S3] Vanta Trust Center, *Subprocessors*: https://trust.vanta.com/subprocessors
+- [S4] Vanta Help Center, *What access does Vanta have into integrations?*: https://help.vanta.com/en/articles/12772075-what-access-does-vanta-have-into-integrations
+- [S5] Vanta Help Center, *How to work with system owners to connect integrations*: https://help.vanta.com/en/articles/15878268-how-to-work-with-system-owners-to-connect-integrations
+- [S6] Vanta Help Center, *Okta: Quickstart*: https://help.vanta.com/en/articles/15062074-okta-quickstart
+- [S7] Vanta Help Center, *GitHub: Integration Guide*: https://help.vanta.com/en/articles/14845240-github-integration-guide
+- [S8] Vanta Help Center, AWS integration permissions: https://help.vanta.com/en/articles/11345613
+- [S9] Vanta, *Announcing Vanta's EU data centre*: https://www.vanta.com/resources/accelerating-international-momentum-announcing-vantas-eu-data-centre
+- [S10] Vanta Help Center, *Connecting Vanta & Okta*: https://help.vanta.com/hc/en-us/articles/16719163481748-Connecting-Vanta-Okta
+
+Vendor pages change. Re-check them at each annual review (§11) and record the date.
 
 ---
 
@@ -94,7 +118,7 @@ Scores below are *illustrative* for a typical compliance automation platform; re
 | Factor | Question | Score (*illustrative*) | Rationale |
 |---|---|---|---|
 | Data sensitivity | How sensitive is the data the vendor stores? | 4 | Evidence exports can show configurations, user lists and gaps an attacker would want |
-| System access | What can the vendor reach? | 4 | API connections into identity, cloud and code systems [confirm read-only] |
+| System access | What can the vendor reach? | 4 | API connections into identity, cloud and code systems. Read-only by default per vendor docs [S4], but broad read across systems |
 | Concentration | Could one compromise reach many systems? | 5 | One platform holds connections to most in-scope systems |
 | Business criticality | What happens if it's down? | 2 | Evidence collection pauses; operations continue |
 | Substitutability | How hard to replace? | 3 | Evidence and policies can be exported; integrations must be rebuilt |
@@ -105,30 +129,30 @@ Scores below are *illustrative* for a typical compliance automation platform; re
 
 ## 6. Due diligence questionnaire (Tier 1)
 
-Fill **Answer** from the vendor's documents and **Evidence** with where you found it (document name, page or section, date). Don't paste NDA content.
+Answers below come from Vanta's public documents; the Evidence column gives the §4a source. Rows still in [brackets] need the SOC 2 report, the contract or the trial itself. Don't paste NDA content.
 
 | ID | Area | Question | Answer | Evidence |
 |---|---|---|---|---|
-| Q-01 | Assurance | Do you have a current SOC 2 Type II report covering Security? Period covered? | [ ] | [ ] |
-| Q-02 | Assurance | Was the opinion unqualified? Any exceptions noted in Section 4? | [ ] | [ ] |
-| Q-03 | Assurance | Is a bridge letter available for the gap between period end and today? | [ ] | [ ] |
-| Q-04 | Assurance | Other certifications (ISO 27001, FedRAMP, etc.)? | [ ] | [ ] |
-| Q-05 | Contract | Does the agreement include confidentiality terms covering customer data? | [ ] | [ ] |
+| Q-01 | Assurance | Do you have a current SOC 2 Type II report covering Security? Period covered? | SOC 2 Type II available via the Trust Center; covers Security, Availability, Confidentiality, Processing Integrity. Period: [from report] | S1, S2 |
+| Q-02 | Assurance | Was the opinion unqualified? Any exceptions noted in Section 4? | [From report Section 1 and Section 4] | [Report] |
+| Q-03 | Assurance | Is a bridge letter available for the gap between period end and today? | [Request from vendor if period end is more than 3 months ago] | [ ] |
+| Q-04 | Assurance | Other certifications (ISO 27001, FedRAMP, etc.)? | ISO 27001 (with 27017/27018), ISO 27701, ISO 42001 | S1, S2 |
+| Q-05 | Contract | Does the agreement include confidentiality terms covering customer data? | Information Security Addendum sets security commitments for Customer Information. [Confirm confidentiality terms in the MSA / trial terms] | S2 |
 | Q-06 | Contract | Does the agreement limit the vendor's use of customer data? | [ ] | [ ] |
-| Q-07 | Access | What permission does each integration request? Is read-only available for each? | [ ] | [ ] |
+| Q-07 | Access | What permission does each integration request? Is read-only available for each? | Read-only by default; write only for features like tickets or notifications. Exact permissions shown per integration under View Details. Okta read-only scopes; GitHub read-only unless read/write chosen; AWS SecurityAudit + additional policy | S4–S8 |
 | Q-08 | Access | How are integration tokens / keys stored and rotated on the vendor side? | [ ] | [ ] |
-| Q-09 | Access | Which vendor employees can see customer data, and how is that access approved and logged? | [ ] | [ ] |
-| Q-10 | Access | Does the platform support SSO and enforce MFA for customer users? | [ ] | [ ] |
+| Q-09 | Access | Which vendor employees can see customer data, and how is that access approved and logged? | Role-based least privilege; 2FA for all production access; formal approval for access to systems with customer data; access audits at least annually; leavers revoked within 1 business day | S2 |
+| Q-10 | Access | Does the platform support SSO and enforce MFA for customer users? | Vanta's Okta setup guide lists logging in to Vanta through Okta SSO as an option. [Confirm MFA enforcement in the trial] | S10 |
 | Q-11 | Access | Can customer admins restrict roles inside the platform (least privilege)? | [ ] | [ ] |
-| Q-12 | Data | Is customer data encrypted in transit and at rest? | [ ] | [ ] |
-| Q-13 | Data | Where is data hosted? Is it separated per customer? | [ ] | [ ] |
-| Q-14 | Data | What is the retention period, and how is data deleted at termination? | [ ] | [ ] |
+| Q-12 | Data | Is customer data encrypted in transit and at rest? | Yes. TLS 1.2+ with HSTS in transit; AES-256 at rest plus field-level encryption | S1, S2 |
+| Q-13 | Data | Where is data hosted? Is it separated per customer? | AWS-managed data centers; US, EU or AUS hosting listed. Tenant separation: [not stated on public pages; check SOC 2 system description] | S2, S3, S9 |
+| Q-14 | Data | What is the retention period, and how is data deleted at termination? | Instance expunged within 365 days of termination; requested deletions within 30 days | S2 |
 | Q-15 | Data | Can all evidence and policies be exported in a usable format? | [ ] | [ ] |
-| Q-16 | Subprocessors | Is there a published subprocessor list, and are customers notified of changes? | [ ] | [ ] |
-| Q-17 | Incident | What is the contractual breach notification window? | [ ] | [ ] |
-| Q-18 | Incident | Is there a named security contact for customers? | [ ] | [ ] |
+| Q-16 | Subprocessors | Is there a published subprocessor list, and are customers notified of changes? | Published list (41 entries on 2026-12-14). Change-notice terms not stated on the page: [check DPA] | S3 |
+| Q-17 | Incident | What is the contractual breach notification window? | Within 72 hours of becoming aware of a Security Incident | S2 |
+| Q-18 | Incident | Is there a named security contact for customers? | [Not found on public pages reviewed] | [ ] |
 | Q-19 | Incident | Has the vendor disclosed any security incidents in the last [24] months? | [ ] | [ ] |
-| Q-20 | Resilience | Are availability commitments and backup / recovery practices documented? | [ ] | [ ] |
+| Q-20 | Resilience | Are availability commitments and backup / recovery practices documented? | Daily and weekly backups, periodically tested; BC/DR plans tested at least annually. [Availability SLA: check contract] | S2 |
 | Q-21 | Change | How are customers told about material changes to the service or integrations? | [ ] | [ ] |
 
 ---
