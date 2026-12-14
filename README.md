@@ -20,7 +20,7 @@ A sanitized compliance package built against a home network scoped as a mock CUI
 | Incident Response Policy (POL-02) | 3.6, 3.3.1/.2/.7, 3.14.6/.7, 3.8.9 | [`policies/POL-02_Incident_Response_Policy.docx`](policies/POL-02_Incident_Response_Policy.docx) |
 | Configuration Management Policy (POL-03) | 3.4, 3.11.2/.3, 3.14.1/.3 | [`policies/POL-03_Configuration_Management_Policy.docx`](policies/POL-03_Configuration_Management_Policy.docx) |
 | Executive summary & gap analysis memo | — | [`reports/Executive_Summary_Gap_Analysis_Home_GRC_Lab.docx`](reports/Executive_Summary_Gap_Analysis_Home_GRC_Lab.docx) |
-| SOC 2 CC8.1 ↔ 800-171 3.4 Change Management Crosswalk | [`crosswalks/soc2-cc8.1-change-management-crosswalk.md`](crosswalks/soc2-cc8.1-change-management-crosswalk.md) | 3.4.1–3.4.9; SOC 2 CC8.1 (related CC3.4, CC6.8, CC7.1) |
+| SOC 2 CC8.1 ↔ 800-171 3.4 Change Management Crosswalk | 3.4.1–3.4.9; SOC 2 CC8.1 (related CC3.4, CC6.8, CC7.1) | [`crosswalks/soc2-cc8.1-change-management-crosswalk.md`](crosswalks/soc2-cc8.1-change-management-crosswalk.md) |
 | Network segmentation remediation plan (diagrams, zone design, rule matrix, test plan) | 3.1.3, 3.1.16, 3.1.17, 3.4.1, 3.4.7, 3.13.1, 3.13.2, 3.13.5, 3.13.6, 3.12.4 | [`plans/Network_Segmentation_Remediation_Plan.md`](plans/Network_Segmentation_Remediation_Plan.md) |
 | SOC 2 CC9.2 vendor risk assessment of the compliance platform (tiering, questionnaire, SOC 2 report review, CUEC map) | 3.1.20, 3.11.1, 3.12.4; SOC 2 CC9.2 | [`vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md`](vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md) |
 
@@ -45,8 +45,6 @@ personal devices and IoT gear. This update adds a plan to fix it, in
 
 This is a plan, not a completed remediation. The current-posture numbers below stay as they are
 until the work is done, tested and re-assessed.
-
-Write-up: [Medium link]
 
 ## How the pieces connect
 
@@ -93,7 +91,7 @@ Information Security Addendum, subprocessor list, help center), cited with an ac
 need the SOC 2 report, the contract or the trial itself stay in [brackets], and risk scores are
 illustrative. This is a review of what the vendor publishes, not a test of its controls.
 
-Write-up: [Who Audits the Compliance Tool? A SOC 2 Vendor Risk Assessment of My Own Stack](https://medium.com/p/85f77f42fbcc)
+Write-up: [Who Audits the Compliance Tool? A SOC 2 Vendor Risk Assessment of My Own Stack](https://medium.com/@rbroad47/who-audits-the-compliance-tool-a-soc-2-vendor-risk-assessment-of-my-own-stack-85f77f42fbcc)
 
 ![CC9.2 points of focus mapped to the assessment](images/cc9.2-points-of-focus.png)
 
