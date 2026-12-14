@@ -21,12 +21,31 @@ A sanitized compliance package built against a home network scoped as a mock CUI
 | Configuration Management Policy (POL-03) | 3.4, 3.11.2/.3, 3.14.1/.3 | [`policies/POL-03_Configuration_Management_Policy.docx`](policies/POL-03_Configuration_Management_Policy.docx) |
 | Executive summary & gap analysis memo | — | [`reports/Executive_Summary_Gap_Analysis_Home_GRC_Lab.docx`](reports/Executive_Summary_Gap_Analysis_Home_GRC_Lab.docx) |
 | SOC 2 CC8.1 ↔ 800-171 3.4 Change Management Crosswalk | [`crosswalks/soc2-cc8.1-change-management-crosswalk.md`](crosswalks/soc2-cc8.1-change-management-crosswalk.md) | 3.4.1–3.4.9; SOC 2 CC8.1 (related CC3.4, CC6.8, CC7.1) |
+| Network segmentation remediation plan (diagrams, zone design, rule matrix, test plan) | 3.1.3, 3.1.16, 3.1.17, 3.4.1, 3.4.7, 3.13.1, 3.13.2, 3.13.5, 3.13.6, 3.12.4 | [`plans/Network_Segmentation_Remediation_Plan.md`](plans/Network_Segmentation_Remediation_Plan.md) |
 
 ## Network architecture
 
 ![Current state](images/network-current.png)
 
 ![Target state](images/network-target.png)
+
+## Update — Week of Dec 14, 2026: Network segmentation remediation plan
+
+The SSP's biggest finding is the flat network: the work laptop shares one Wi-Fi subnet with
+personal devices and IoT gear. This update adds a plan to fix it, in
+[`plans/Network_Segmentation_Remediation_Plan.md`](plans/Network_Segmentation_Remediation_Plan.md):
+
+- Current-state and target-state diagrams (Mermaid, renders on GitHub)
+- Four zones (Work, Personal, IoT, Mgmt) with an example VLAN and subnet scheme
+- A default-deny inter-zone rule matrix
+- CMMC scoping impact: which assets can be defended as out of scope once separated
+- Hardware options, a phased rollout under the Configuration Management policy, and a rollback plan
+- An eight-test validation plan and five POA&M items (POA&M-NET-01 to NET-05)
+
+This is a plan, not a completed remediation. The current-posture numbers below stay as they are
+until the work is done, tested and re-assessed.
+
+Write-up: [Medium link]
 
 ## How the pieces connect
 
