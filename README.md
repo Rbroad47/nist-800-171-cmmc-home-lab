@@ -72,6 +72,8 @@ Executive Summary ── bottom line, posture, roadmap, decisions requested
 
 ## Update — December 2026: SOC 2 CC9.2 vendor risk assessment
 
+![SOC 2 CC9.2 vendor risk assessment cover](images/cc9.2-cover.png)
+
 The SOC 2 lab runs on a compliance automation platform (Vanta trial). To collect evidence, that
 platform connects to identity, cloud and device systems, which makes it one of the most connected
 vendors in the environment. This module runs it through a vendor risk assessment, in
@@ -92,6 +94,16 @@ need the SOC 2 report, the contract or the trial itself stay in [brackets], and 
 illustrative. This is a review of what the vendor publishes, not a test of its controls.
 
 Write-up: [Who Audits the Compliance Tool? A SOC 2 Vendor Risk Assessment of My Own Stack](https://medium.com/p/85f77f42fbcc)
+
+![CC9.2 points of focus mapped to the assessment](images/cc9.2-points-of-focus.png)
+
+![Vendor profile from Vanta's public documents](images/cc9.2-vendor-facts.png)
+
+![Inherent risk rating (illustrative)](images/cc9.2-inherent-risk.png)
+
+![SOC 2 report review checklist](images/cc9.2-report-review.png)
+
+![CUEC mapping](images/cc9.2-cuec-map.png)
 
 ## Update — December 2026: SOC 2 CC8.1 change management crosswalk
 
