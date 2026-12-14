@@ -86,10 +86,12 @@ vendors in the environment. This module runs it through a vendor risk assessment
 - Residual risk decision, annual monitoring and an offboarding checklist
 - A CMMC / 800-171 cross-reference (3.1.20, 3.11.1, Rev. 3 03.17) and a suggested risk register entry
 
-Vendor facts are left in [brackets] and scores are illustrative. Nothing in the file describes
-Vanta's actual security posture.
+Vendor facts in the profile and questionnaire come from Vanta's public documents (security page,
+Information Security Addendum, subprocessor list, help center), cited with an access date. Items that
+need the SOC 2 report, the contract or the trial itself stay in [brackets], and risk scores are
+illustrative. This is a review of what the vendor publishes, not a test of its controls.
 
-Write-up: [Medium link]
+Write-up: [Who Audits the Compliance Tool? A SOC 2 Vendor Risk Assessment of My Own Stack](https://medium.com/p/85f77f42fbcc)
 
 ## Update — December 2026: SOC 2 CC8.1 change management crosswalk
 
