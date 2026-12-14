@@ -22,6 +22,7 @@ A sanitized compliance package built against a home network scoped as a mock CUI
 | Executive summary & gap analysis memo | — | [`reports/Executive_Summary_Gap_Analysis_Home_GRC_Lab.docx`](reports/Executive_Summary_Gap_Analysis_Home_GRC_Lab.docx) |
 | SOC 2 CC8.1 ↔ 800-171 3.4 Change Management Crosswalk | [`crosswalks/soc2-cc8.1-change-management-crosswalk.md`](crosswalks/soc2-cc8.1-change-management-crosswalk.md) | 3.4.1–3.4.9; SOC 2 CC8.1 (related CC3.4, CC6.8, CC7.1) |
 | Network segmentation remediation plan (diagrams, zone design, rule matrix, test plan) | 3.1.3, 3.1.16, 3.1.17, 3.4.1, 3.4.7, 3.13.1, 3.13.2, 3.13.5, 3.13.6, 3.12.4 | [`plans/Network_Segmentation_Remediation_Plan.md`](plans/Network_Segmentation_Remediation_Plan.md) |
+| SOC 2 CC9.2 vendor risk assessment of the compliance platform (tiering, questionnaire, SOC 2 report review, CUEC map) | 3.1.20, 3.11.1, 3.12.4; SOC 2 CC9.2 | [`vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md`](vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md) |
 
 ## Network architecture
 
@@ -68,6 +69,27 @@ Executive Summary ── bottom line, posture, roadmap, decisions requested
 ![POA&M](images/poam.png)
 
 ![POL-01 requirement mapping](images/pol01-mapping.png)
+
+## Update — December 2026: SOC 2 CC9.2 vendor risk assessment
+
+The SOC 2 lab runs on a compliance automation platform (Vanta trial). To collect evidence, that
+platform connects to identity, cloud and device systems, which makes it one of the most connected
+vendors in the environment. This module runs it through a vendor risk assessment, in
+[`vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md`](vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md):
+
+- CC9.2 points of focus mapped to each section of the assessment
+- Vendor tiering criteria and a vendor inventory template
+- Inherent risk rating (data sensitivity, system access, concentration, criticality)
+- A 21-question Tier 1 due diligence questionnaire
+- A 10-point SOC 2 report review checklist (type, period, exceptions, carve-outs, bridge letter)
+- CUEC mapping: what the customer still owns after reading the vendor's report
+- Residual risk decision, annual monitoring and an offboarding checklist
+- A CMMC / 800-171 cross-reference (3.1.20, 3.11.1, Rev. 3 03.17) and a suggested risk register entry
+
+Vendor facts are left in [brackets] and scores are illustrative. Nothing in the file describes
+Vanta's actual security posture.
+
+Write-up: [Medium link]
 
 ## Update — December 2026: SOC 2 CC8.1 change management crosswalk
 
