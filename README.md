@@ -87,8 +87,8 @@ module builds the evidence around the review so it holds up in a Type II test, i
 - Segregation-of-duties options for a one-person entity
 - Type II test plan (seven tests) and an illustrative gap log
 
-Example rows and gaps are illustrative, not results from a real review. Items that need data from
-the Vanta trial stay in [brackets].
+Example rows and gaps are illustrative, not results from a real review. Values in [brackets]
+are placeholders to set for your own environment.
 
 Write-up: [The User List Gets Audited First: Building a SOC 2 Access Review Evidence Package](https://medium.com/@rbroad47/the-user-list-gets-audited-first-building-a-soc-2-access-review-evidence-package-334c7bd37ec5)
 
