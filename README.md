@@ -90,7 +90,7 @@ module builds the evidence around the review so it holds up in a Type II test, i
 Example rows and gaps are illustrative, not results from a real review. Items that need data from
 the Vanta trial stay in [brackets].
 
-Write-up: [MEDIUM TITLE](MEDIUM_URL)
+Write-up: [The User List Gets Audited First: Building a SOC 2 Access Review Evidence Package](https://medium.com/@rbroad47/the-user-list-gets-audited-first-building-a-soc-2-access-review-evidence-package-334c7bd37ec5)
 
 ![Criteria mapping](images/ar-criteria-map.png)
 
