@@ -4,7 +4,7 @@
 **Version:** 1.0, December 2026
 **Prepared by:** Russell "Dusty" Broad, CISA, Security+
 **Review period covered:** [YYYY-Qn]
-**Status:** Template with illustrative examples. Rows marked *illustrative* show what a completed review looks like. They are not results from a real review. Anything in [brackets] needs data from the Vanta trial or the connected systems.
+**Status:** Template with illustrative examples. Rows marked *illustrative* show what a completed review looks like. They are not results from a real review. Values in [brackets] are placeholders to set for your own environment.
 
 > **Read this first:** This package shows how to build access review evidence so it holds up in a
 > SOC 2 Type II period-of-time test and also supports the 800-171 access control requirements. It
@@ -65,14 +65,14 @@ segregation of duties.
 
 ## 4. Systems in scope
 
-| ID | System | Why it's in scope | Source of the user list | Privileged roles | Connected to Vanta |
-|---|---|---|---|---|---|
-| SYS-01 | [Identity provider, e.g. Google Workspace or Microsoft 365] | SSO and email; the gate to everything else | Admin console user export | Super admin | [Y/N] |
-| SYS-02 | [Cloud provider account] | Hosts the mock workloads | IAM users and roles export / credential report | Root, admin roles | [Y/N] |
-| SYS-03 | [Code repository organization] | Source code and CI | Organization members export | Owner | [Y/N] |
-| SYS-04 | Vanta (compliance platform) | Holds evidence; read access to the systems above | Vanta user/admin list | Admin | n/a |
-| SYS-05 | [Password manager] | Stores credentials | Admin console member list | Owner, admin | [Y/N] |
-| SYS-06 | Lab work laptop (local accounts) | Endpoint inside the 800-171 boundary | Local account list (`net user` on Windows, `dscl . list /Users` on macOS) | Local admin | [Y/N] |
+| ID | System | Why it's in scope | Source of the user list | Privileged roles |
+|---|---|---|---|---|
+| SYS-01 | [Identity provider, e.g. Google Workspace or Microsoft 365] | SSO and email; the gate to everything else | Admin console user export | Super admin |
+| SYS-02 | [Cloud provider account] | Hosts the mock workloads | IAM users and roles export / credential report | Root, admin roles |
+| SYS-03 | [Code repository organization] | Source code and CI | Organization members export | Owner |
+| SYS-04 | Vanta (compliance platform) | Holds evidence; read access to the systems above | Vanta user/admin list | Admin |
+| SYS-05 | [Password manager] | Stores credentials | Admin console member list | Owner, admin |
+| SYS-06 | Lab work laptop (local accounts) | Endpoint inside the 800-171 boundary | Local account list (`net user` on Windows, `dscl . list /Users` on macOS) | Local admin |
 
 SYS-04 is on the list on purpose. The compliance tool can read every connected system, so its own
 user list gets reviewed like any other. See the CC9.2 vendor assessment for the vendor side of that risk.
@@ -105,7 +105,7 @@ test the review. A thorough review of an incomplete list still fails.
 7. Open a ticket for every Modify and Remove decision.
 8. Re-pull the population after changes and confirm each change was made. This close-the-loop step is the one most often missing.
 9. Reviewer and approver sign and date the worksheet. Log exceptions in Section 12.
-10. File everything in the evidence folder (Section 8) and attach it to the control in Vanta [if the trial supports custom evidence uploads].
+10. File everything in the evidence folder (Section 8).
 
 ---
 
@@ -146,7 +146,7 @@ Suggested path: `evidence/access-reviews/[YYYY-Qn]/`. Do not commit real exports
 | E-05 | Post-change re-pull | Changes actually happened | `E-05_SYS-03_repull_[date].csv` |
 | E-06 | Dated reviewer and approver sign-off | Review was done and owned, on time | `E-06_signoff_[YYYY-Qn].pdf` |
 | E-07 | Exception log | Gaps were recorded, not hidden | `E-07_exceptions_[YYYY-Qn].md` |
-| E-08 | Vanta access review record [if used] | Tool-side record of the same review | `E-08_vanta_review_[date].png` |
+| E-08 | Compliance platform's record of the review, if the platform runs it | Tool-side record of the same review | `E-08_platform_review_[date].png` |
 | E-09 | Termination tickets in the quarter with disable timestamps | Leavers were removed within the SLA | `E-09_terminations_[YYYY-Qn].csv` |
 
 ---
@@ -189,9 +189,6 @@ most with Section 5 (pulling user lists on a schedule) and with flagging account
 
 It does not make the decisions in Section 7, write the reasons, confirm removals happened, or solve
 the segregation of duties problem in Section 9. Those still need a person and a record.
-
-[Fill in from the trial: which systems were connected, how the access review workflow records
-reviewer and date, and a screenshot of one completed review with identifiers redacted.]
 
 ---
 
