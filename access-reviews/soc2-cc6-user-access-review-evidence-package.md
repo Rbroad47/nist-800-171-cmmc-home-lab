@@ -3,7 +3,6 @@
 **Lab:** SOC 2 Type II readiness home lab (Vanta trial, mock consulting entity), cross-referenced to the NIST 800-171 / CMMC Level 2 home lab
 **Version:** 1.0, December 2026
 **Prepared by:** Russell "Dusty" Broad, CISA, Security+
-**Review period covered:** [YYYY-Qn]
 **Status:** Template with illustrative examples. Rows marked *illustrative* show what a completed review looks like. They are not results from a real review. Values in [brackets] are placeholders to set for your own environment.
 
 > **Read this first:** This package shows how to build access review evidence so it holds up in a
@@ -121,15 +120,15 @@ test the review. A thorough review of an incomplete list still fails.
 
 Each row shows a different situation a reviewer runs into. None are real findings.
 
-| Acct ID | System | Account | Person / owner | Role | Privileged | MFA | Last login | Roster match | Decision | Reason | Ticket |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| A-001 | SYS-01 | user.principal | Principal (mock) | Standard user | N | Y | [date] | Y | Keep | Daily-use account | — |
-| A-002 | SYS-01 | admin.principal | Principal (mock) | Super admin | Y | Y | [date] | Y | Keep | Separate admin account per 3.1.6; used only for admin tasks | — |
-| A-003 | SYS-03 | contractor.one | Former contractor (mock) | Member | N | Y | [date] | **N** | Remove | Engagement ended [date]; not on roster | CHG-[n] |
-| A-004 | SYS-02 | svc-compliance-ro | Vanta integration (owner: principal) | Read-only role | N | n/a | [date] | Service | Keep | Integration needs read access; scopes confirmed read-only | — |
-| A-005 | SYS-05 | test.setup | Created during setup | Member | N | N | [>90 days] | **N** | Remove | Setup test account, never needed after onboarding | CHG-[n] |
-| A-006 | SYS-02 | root | Principal (mock), break-glass | Root | Y | Y | [date] | Y | Keep | Break-glass only; no access keys; MFA on | — |
-| A-007 | SYS-06 | Admin (shared local) | No named owner | Local admin | Y | n/a | [date] | **N** | Modify | Shared admin account; replace with named admin account and disable | CHG-[n] |
+| Acct ID | System | Account | Person / owner | Role | Privileged | MFA | Roster match | Decision | Reason | Ticket |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A-001 | SYS-01 | user.principal | Principal (mock) | Standard user | N | Y | Y | Keep | Daily-use account | — |
+| A-002 | SYS-01 | admin.principal | Principal (mock) | Super admin | Y | Y | Y | Keep | Separate admin account per 3.1.6; used only for admin tasks | — |
+| A-003 | SYS-03 | contractor.one | Former contractor (mock) | Member | N | Y | **N** | Remove | Engagement ended; not on roster | CHG-[n] |
+| A-004 | SYS-02 | svc-compliance-ro | Vanta integration (owner: principal) | Read-only role | N | n/a | Service | Keep | Integration needs read access; scopes confirmed read-only | — |
+| A-005 | SYS-05 | test.setup | Created during setup | Member | N | N | **N** | Remove | Setup test account, inactive 90+ days | CHG-[n] |
+| A-006 | SYS-02 | root | Principal (mock), break-glass | Root | Y | Y | Y | Keep | Break-glass only; no access keys; MFA on | — |
+| A-007 | SYS-06 | Admin (shared local) | No named owner | Local admin | Y | n/a | **N** | Modify | Shared admin account; replace with named admin account and disable | CHG-[n] |
 
 ---
 
@@ -139,14 +138,14 @@ Suggested path: `evidence/access-reviews/[YYYY-Qn]/`. Do not commit real exports
 
 | # | File | What it proves | Example name |
 |---|---|---|---|
-| E-01 | Population export per system, with timestamp screenshot | Population is complete and accurate | `E-01_SYS-01_population_[date].csv` |
-| E-02 | Roster as of the review date | What "authorized" meant on that day | `E-02_roster_[date].pdf` |
+| E-01 | Population export per system, with timestamp screenshot | Population is complete and accurate | `E-01_SYS-01_population.csv` |
+| E-02 | Roster as of the review date | What "authorized" meant on that day | `E-02_roster.pdf` |
 | E-03 | Completed worksheet | Every account got a decision and a reason | `E-03_worksheet_[YYYY-Qn].xlsx` |
 | E-04 | Tickets for each Modify / Remove | Decisions were acted on | `E-04_CHG-[n].pdf` |
-| E-05 | Post-change re-pull | Changes actually happened | `E-05_SYS-03_repull_[date].csv` |
+| E-05 | Post-change re-pull | Changes actually happened | `E-05_SYS-03_repull.csv` |
 | E-06 | Dated reviewer and approver sign-off | Review was done and owned, on time | `E-06_signoff_[YYYY-Qn].pdf` |
 | E-07 | Exception log | Gaps were recorded, not hidden | `E-07_exceptions_[YYYY-Qn].md` |
-| E-08 | Compliance platform's record of the review, if the platform runs it | Tool-side record of the same review | `E-08_platform_review_[date].png` |
+| E-08 | Compliance platform's record of the review, if the platform runs it | Tool-side record of the same review | `E-08_platform_review.png` |
 | E-09 | Termination tickets in the quarter with disable timestamps | Leavers were removed within the SLA | `E-09_terminations_[YYYY-Qn].csv` |
 
 ---
@@ -209,7 +208,7 @@ workbook until a real review confirms them.
 
 ## 13. Sign-off
 
-> I reviewed every account listed in E-03 against the roster dated [date]. Each account has a
+> I reviewed every account listed in E-03 against the current roster. Each account has a
 > recorded decision and reason, and every Remove or Modify decision has a ticket and a verified change.
 
 | Role | Name | Signature | Date |
