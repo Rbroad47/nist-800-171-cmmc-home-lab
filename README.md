@@ -23,6 +23,7 @@ A sanitized compliance package built against a home network scoped as a mock CUI
 | SOC 2 CC8.1 ↔ 800-171 3.4 Change Management Crosswalk | 3.4.1–3.4.9; SOC 2 CC8.1 (related CC3.4, CC6.8, CC7.1) | [`crosswalks/soc2-cc8.1-change-management-crosswalk.md`](crosswalks/soc2-cc8.1-change-management-crosswalk.md) |
 | Network segmentation remediation plan (diagrams, zone design, rule matrix, test plan) | 3.1.3, 3.1.16, 3.1.17, 3.4.1, 3.4.7, 3.13.1, 3.13.2, 3.13.5, 3.13.6, 3.12.4 | [`plans/Network_Segmentation_Remediation_Plan.md`](plans/Network_Segmentation_Remediation_Plan.md) |
 | SOC 2 CC9.2 vendor risk assessment of the compliance platform (tiering, questionnaire, SOC 2 report review, CUEC map) | 3.1.20, 3.11.1, 3.12.4; SOC 2 CC9.2 | [`vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md`](vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md) |
+| SOC 2 CC6.2/CC6.3 user access review evidence package (population checks, worksheet, evidence index, Type II test plan) | 3.1.1, 3.1.2, 3.1.5, 3.1.6, 3.1.7, 3.5.3, 3.5.6, 3.9.2; SOC 2 CC6.2, CC6.3 | [`access-reviews/soc2-cc6-user-access-review-evidence-package.md`](access-reviews/soc2-cc6-user-access-review-evidence-package.md) |
 
 ## Network architecture
 
@@ -67,6 +68,37 @@ Executive Summary ── bottom line, posture, roadmap, decisions requested
 ![POA&M](images/poam.png)
 
 ![POL-01 requirement mapping](images/pol01-mapping.png)
+
+## Update — December 2026: SOC 2 user access review evidence package
+
+![SOC 2 access review evidence package cover](images/ar-cover.png)
+
+The SOC 2 lab lists access reviews among its automated evidence. Automation pulls the user lists.
+It doesn't make the decisions, prove the list was complete, or show that removals happened. This
+module builds the evidence around the review so it holds up in a Type II test, in
+[`access-reviews/soc2-cc6-user-access-review-evidence-package.md`](access-reviews/soc2-cc6-user-access-review-evidence-package.md):
+
+- CC6.1 / CC6.2 / CC6.3 / CC4.1 mapped to 800-171 3.1, 3.5 and 3.9.2, with a note on Rev. 3 03.01.01
+- Six-system inventory, including the compliance platform's own user list
+- Population completeness and accuracy checklist (the user list is tested before the review is)
+- Ten-step review procedure with a close-the-loop re-pull
+- Review worksheet template and seven illustrative example rows
+- Nine-item evidence index per quarter
+- Segregation-of-duties options for a one-person entity
+- Type II test plan (seven tests) and an illustrative gap log
+
+Example rows and gaps are illustrative, not results from a real review. Items that need data from
+the Vanta trial stay in [brackets].
+
+Write-up: [MEDIUM TITLE](MEDIUM_URL)
+
+![Criteria mapping](images/ar-criteria-map.png)
+
+![Population checklist](images/ar-population-checklist.png)
+
+![Review worksheet example rows (illustrative)](images/ar-worksheet.png)
+
+![Type II test plan](images/ar-test-plan.png)
 
 ## Update — December 2026: SOC 2 CC9.2 vendor risk assessment
 
