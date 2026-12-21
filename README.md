@@ -48,8 +48,6 @@ The 3.14 family asks whether flaws get fixed on time, whether malicious code is 
 
 Statuses and the SPRS impact are illustrative. Values in [brackets] are placeholders for real results.
 
-Write-up: [My Laptop Patches Itself. My Cameras Don't.](MEDIUM_URL)
-
 ![Results summary (illustrative)](images/si-results.png)
 
 ![3.14.1 broken into its six objectives](images/si-objectives.png)
