@@ -48,6 +48,8 @@ The 3.14 family asks whether flaws get fixed on time, whether malicious code is 
 
 Statuses and the SPRS impact are illustrative. Values in [brackets] are placeholders for real results.
 
+Write-up: [My Laptop Patches Itself. My Cameras Don't. Assessing NIST 800-171 3.14 on a Flat Home Network](https://medium.com/@rbroad47/my-laptop-patches-itself-my-cameras-dont-assessing-nist-800-171-3-14-on-a-flat-home-network-a39445741b7e)
+
 ![Results summary (illustrative)](images/si-results.png)
 
 ![3.14.1 broken into its six objectives](images/si-objectives.png)
