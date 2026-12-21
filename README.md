@@ -24,12 +24,39 @@ A sanitized compliance package built against a home network scoped as a mock CUI
 | Network segmentation remediation plan (diagrams, zone design, rule matrix, test plan) | 3.1.3, 3.1.16, 3.1.17, 3.4.1, 3.4.7, 3.13.1, 3.13.2, 3.13.5, 3.13.6, 3.12.4 | [`plans/Network_Segmentation_Remediation_Plan.md`](plans/Network_Segmentation_Remediation_Plan.md) |
 | SOC 2 CC9.2 vendor risk assessment of the compliance platform (tiering, questionnaire, SOC 2 report review, CUEC map) | 3.1.20, 3.11.1, 3.12.4; SOC 2 CC9.2 | [`vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md`](vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md) |
 | SOC 2 CC6.2/CC6.3 user access review evidence package (population checks, worksheet, evidence index, Type II test plan) | 3.1.1, 3.1.2, 3.1.5, 3.1.6, 3.1.7, 3.5.3, 3.5.6, 3.9.2; SOC 2 CC6.2, CC6.3 | [`access-reviews/soc2-cc6-user-access-review-evidence-package.md`](access-reviews/soc2-cc6-user-access-review-evidence-package.md) |
+| 3.14 System & Information Integrity assessment (objectives, test steps, family SPRS impact, policy parameters, POA&M items) | 3.14.1–3.14.7 | [`assessments/3.14_System_and_Information_Integrity_Assessment.md`](assessments/3.14_System_and_Information_Integrity_Assessment.md) |
 
 ## Network architecture
 
 ![Current state](images/network-current.png)
 
 ![Target state](images/network-target.png)
+
+## Update — Week of Dec 21, 2026: 3.14 System & Information Integrity assessment
+
+![3.14 System & Information Integrity assessment cover](images/si-cover.png)
+
+The 3.14 family asks whether flaws get fixed on time, whether malicious code is stopped, and whether anyone would notice an attack. On a flat home network those answers split by device: the work laptop patches itself, while the router, cameras and smart plugs only update when someone checks. This module assesses all seven requirements in
+[`assessments/3.14_System_and_Information_Integrity_Assessment.md`](assessments/3.14_System_and_Information_Integrity_Assessment.md):
+
+- Scope by asset class, with IoT and personal devices in scope until the network is segmented
+- Each requirement broken into its 800-171A objectives, with evidence to examine and a test step
+- Family-level SPRS impact: 31 points at stake, with the no-partial-credit and no-POA&M rules explained
+- Proposed time frames and frequencies to add to POL-03 and POL-02 (patching by severity, CISA KEV, scans, log review)
+- An advisory sources register and an evidence checklist
+- Two proposed risks and six POA&M items (POAM-SI-01 to SI-06), with 3.14.6 tied to the segmentation plan
+
+Statuses and the SPRS impact are illustrative. Values in [brackets] are placeholders for real results.
+
+Write-up: [My Laptop Patches Itself. My Cameras Don't.](MEDIUM_URL)
+
+![Results summary (illustrative)](images/si-results.png)
+
+![3.14.1 broken into its six objectives](images/si-objectives.png)
+
+![Family SPRS impact (illustrative)](images/si-sprs.png)
+
+![Parameters to add to POL-03 and POL-02](images/si-parameters.png)
 
 ## Update — Week of Dec 14, 2026: Network segmentation remediation plan
 
