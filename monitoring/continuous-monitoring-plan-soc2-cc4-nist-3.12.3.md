@@ -1,9 +1,9 @@
 # Continuous Monitoring Plan: SOC 2 CC4.1 / CC4.2 and NIST SP 800-171 3.12.3
 
-**Environment:** SOC 2 Type II readiness lab (mock consulting entity, Security criterion, compliance automation platform trial) and the Home GRC Lab 800-171 package in this repo
-**Frameworks:** AICPA 2017 Trust Services Criteria (revised points of focus, 2022) CC4.1, CC4.2, related CC7.1 / CC7.2 · NIST SP 800-171 Rev. 2 requirements 3.12.1, 3.12.2, 3.12.3 · CMMC Level 2 practice CA.L2-3.12.3 · Rev. 3 cross-reference 03.12.03
-**Plan owner:** Russell "Dusty" Broad, CISA, Security+
-**Plan date:** 2026-12-28
+**Environment:** SOC 2 Type II readiness lab (mock consulting entity, Security criterion, compliance automation platform trial) and the Home GRC Lab 800-171 package in this repo  
+**Frameworks:** AICPA 2017 Trust Services Criteria (revised points of focus, 2022) CC4.1, CC4.2, related CC7.1 / CC7.2 · NIST SP 800-171 Rev. 2 requirements 3.12.1, 3.12.2, 3.12.3 · CMMC Level 2 practice CA.L2-3.12.3 · Rev. 3 cross-reference 03.12.03  
+**Plan owner:** Russell "Dusty" Broad, CISA, Security+  
+**Plan date:** 2026-12-28  
 **Version:** 1.0
 
 > **Read this first.** This is a plan and a set of templates, not a record of monitoring that has already run. Frequencies and thresholds are proposals sized for a one-person environment. Example log rows and metrics are **illustrative**. Thresholds, time frames, targets and POA&M dates are proposed values I set for this lab. Platform test names are descriptive labels, not the platform's exact names. The log template in Section 8 keeps blank fields to fill in. No real CUI, IP addresses, serial numbers or credentials are in this file.
