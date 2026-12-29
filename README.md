@@ -48,7 +48,7 @@ Everything else in this repo is a point-in-time snapshot. This module answers th
 - Metrics, a monthly monitoring log template and how a Type II auditor would sample it
 - Five POA&M items (POAM-MON-01 to MON-05)
 
-This is a plan, not a monitoring history. Example log rows and metric targets are illustrative. Values in [brackets] are placeholders for real platform test names, dates and results.
+This is a plan, not a monitoring history. Example log rows are illustrative, and thresholds, targets and POA&M dates are proposed values for this lab.
 
 ![Three layers of monitoring](images/mon-layers.png)
 
