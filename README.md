@@ -25,12 +25,40 @@ A sanitized compliance package built against a home network scoped as a mock CUI
 | SOC 2 CC9.2 vendor risk assessment of the compliance platform (tiering, questionnaire, SOC 2 report review, CUEC map) | 3.1.20, 3.11.1, 3.12.4; SOC 2 CC9.2 | [`vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md`](vendor-risk/soc2-cc9.2-vendor-risk-assessment-vanta.md) |
 | SOC 2 CC6.2/CC6.3 user access review evidence package (population checks, worksheet, evidence index, Type II test plan) | 3.1.1, 3.1.2, 3.1.5, 3.1.6, 3.1.7, 3.5.3, 3.5.6, 3.9.2; SOC 2 CC6.2, CC6.3 | [`access-reviews/soc2-cc6-user-access-review-evidence-package.md`](access-reviews/soc2-cc6-user-access-review-evidence-package.md) |
 | 3.14 System & Information Integrity assessment (objectives, test steps, family SPRS impact, policy parameters, POA&M items) | 3.14.1–3.14.7 | [`assessments/3.14_System_and_Information_Integrity_Assessment.md`](assessments/3.14_System_and_Information_Integrity_Assessment.md) |
+| Continuous monitoring plan (19-item monitoring inventory, three layers, deficiency workflow, metrics, log template, Type II test steps) | 3.12.1, 3.12.2, 3.12.3; SOC 2 CC4.1, CC4.2 (related CC7.1, CC7.2) | [`monitoring/continuous-monitoring-plan-soc2-cc4-nist-3.12.3.md`](monitoring/continuous-monitoring-plan-soc2-cc4-nist-3.12.3.md) |
 
 ## Network architecture
 
 ![Current state](images/network-current.png)
 
 ![Target state](images/network-target.png)
+
+## Update — Week of Dec 28, 2026: Continuous monitoring plan (SOC 2 CC4.1/CC4.2 ↔ 800-171 3.12.3)
+
+![Continuous monitoring plan cover](images/mon-cover.png)
+
+Everything else in this repo is a point-in-time snapshot. This module answers the follow-up question every assessor asks: how do you know the controls still work next month? It sets one monitoring schedule that serves both labs, in
+[`monitoring/continuous-monitoring-plan-soc2-cc4-nist-3.12.3.md`](monitoring/continuous-monitoring-plan-soc2-cc4-nist-3.12.3.md):
+
+- CC4.1 and CC4.2 points of focus mapped to 800-171 3.12.1, 3.12.2 and 3.12.3 (Rev. 3 03.12.03 noted)
+- Three layers: the compliance platform's automated tests, scheduled manual checks, and annual separate evaluations
+- A 19-item monitoring inventory with signal source, frequency, pass criteria and evidence for each control
+- What the automation can't see (IoT devices, the router, whether anyone read the alert) and how each gap is covered
+- A deficiency workflow (Mermaid diagram) with severity time frames that feed the POA&M
+- Metrics, a monthly monitoring log template and how a Type II auditor would sample it
+- Five POA&M items (POAM-MON-01 to MON-05)
+
+This is a plan, not a monitoring history. Example log rows are illustrative, and thresholds, targets and POA&M dates are proposed values for this lab.
+
+![Three layers of monitoring](images/mon-layers.png)
+
+![Monitoring inventory excerpt](images/mon-inventory.png)
+
+![What the automation does not cover](images/mon-gaps.png)
+
+![Deficiency workflow](images/mon-workflow.png)
+
+![Monitoring log (illustrative rows)](images/mon-log.png)
 
 ## Update — Week of Dec 21, 2026: 3.14 System & Information Integrity assessment
 
