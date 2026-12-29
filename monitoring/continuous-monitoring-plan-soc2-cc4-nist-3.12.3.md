@@ -3,10 +3,10 @@
 **Environment:** SOC 2 Type II readiness lab (mock consulting entity, Security criterion, compliance automation platform trial) and the Home GRC Lab 800-171 package in this repo
 **Frameworks:** AICPA 2017 Trust Services Criteria (revised points of focus, 2022) CC4.1, CC4.2, related CC7.1 / CC7.2 · NIST SP 800-171 Rev. 2 requirements 3.12.1, 3.12.2, 3.12.3 · CMMC Level 2 practice CA.L2-3.12.3 · Rev. 3 cross-reference 03.12.03
 **Plan owner:** Russell "Dusty" Broad, CISA, Security+
-**Plan date:** [YYYY-MM-DD]
+**Plan date:** 2026-12-28
 **Version:** 1.0
 
-> **Read this first.** This is a plan and a set of templates, not a record of monitoring that has already run. Frequencies and thresholds are proposals sized for a one-person environment. Example log rows and metrics are **illustrative**. Values in [brackets] are placeholders for my own platform test names, dates and results. No real CUI, IP addresses, serial numbers or credentials are in this file.
+> **Read this first.** This is a plan and a set of templates, not a record of monitoring that has already run. Frequencies and thresholds are proposals sized for a one-person environment. Example log rows and metrics are **illustrative**. Thresholds, time frames, targets and POA&M dates are proposed values I set for this lab. Platform test names are descriptive labels, not the platform's exact names. The log template in Section 8 keeps blank fields to fill in. No real CUI, IP addresses, serial numbers or credentials are in this file.
 
 ![Continuous monitoring plan cover](../images/mon-cover.png)
 
@@ -49,7 +49,7 @@ The compliance platform in the SOC 2 lab runs automated tests against connected 
 | NIST 800-171 3.12.3 | Monitor security controls on an ongoing basis | Whole plan |
 | NIST 800-171 Rev. 3, 03.12.03 | Continuous monitoring strategy (ongoing monitoring of metrics, assessments, risk) | Sections 4, 7, 8 |
 
-**SPRS note.** Under the DoD Assessment Methodology, 3.12.1 and 3.12.3 are each worth 5 points and 3.12.2 is worth 3. Under the CMMC POA&M rules in 32 CFR 170.21, requirements worth more than 1 point generally can't be left on a POA&M for a Conditional Level 2 status, so all three need to be Met at assessment time. That is why the POA&M items in Section 11 are for this lab's tracking, not something to carry into a real assessment. [Confirm against the current text of 32 CFR 170.21 and record the date checked.]
+**SPRS note.** Under the DoD Assessment Methodology, 3.12.1 and 3.12.3 are each worth 5 points and 3.12.2 is worth 3. Under the CMMC POA&M rules in 32 CFR 170.21, requirements worth more than 1 point generally can't be left on a POA&M for a Conditional Level 2 status, so all three need to be Met at assessment time. That is why the POA&M items in Section 11 are for this lab's tracking, not something to carry into a real assessment. Verify against the current text of 32 CFR 170.21 before relying on this.
 
 ## 3. Three layers of monitoring
 
@@ -57,7 +57,7 @@ The compliance platform in the SOC 2 lab runs automated tests against connected 
 |---|---|---|---|---|
 | 1. Automated | The compliance platform's tests against connected systems (identity provider, endpoint agent, cloud accounts) | Continuous, with alerts | Platform, reviewed by the control owner | Test history, alert notifications, failing-test screenshots |
 | 2. Manual ongoing | Scheduled checks of things the platform can't reach: router, IoT devices, Wi-Fi client list, physical items, POA&M status | Weekly / monthly / quarterly (Section 4) | Control owner | Monthly monitoring log (Section 8), dated screenshots |
-| 3. Separate evaluations | Point-in-time assessments with an objective view: annual 800-171 self-assessment, SOC 2 readiness review, vendor review | Annual, or after a major change | Control owner acting as assessor, or an outside reviewer [name/role if used] | Assessment workbook, signed summary memo |
+| 3. Separate evaluations | Point-in-time assessments with an objective view: annual 800-171 self-assessment, SOC 2 readiness review, vendor review | Annual, or after a major change | Control owner acting as assessor, or an outside reviewer (not used yet) | Assessment workbook, signed summary memo |
 
 The point of three layers: automation is fast but only sees what is connected to it. A green dashboard does not mean the IoT cameras are patched.
 
@@ -69,11 +69,11 @@ Pass criteria are the baseline. A result that misses the pass criteria is a defi
 
 | ID | Control monitored | Signal source | Method | Frequency | Pass criteria (baseline) | Evidence | SOC 2 | 800-171 |
 |---|---|---|---|---|---|---|---|---|
-| MON-01 | MFA enforced for all accounts | Platform test on identity provider [test name] | Automated | Continuous; reviewed weekly | 100% of active accounts MFA-enabled | Test history export | CC6.1 | 3.5.3 |
-| MON-02 | Full-disk encryption on endpoints | Platform endpoint agent test [test name] | Automated | Continuous; reviewed weekly | All in-scope endpoints encrypted | Test history export | CC6.1, CC6.7 | 3.13.16, 3.8.6 |
-| MON-03 | Screen lock / session timeout | Platform endpoint agent test [test name] | Automated | Continuous; reviewed weekly | Lock at or under [15] minutes | Test history export | CC6.1 | 3.1.10, 3.1.11 |
-| MON-04 | OS patch level on work laptop | Platform test or OS update history | Automated + manual check | Weekly | No critical updates older than [14] days | Update history screenshot | CC7.1 | 3.14.1 |
-| MON-05 | Anti-malware running and current | Platform endpoint test / Defender status | Automated | Continuous; reviewed weekly | Real-time protection on, signatures under [3] days old | Status screenshot | CC6.8 | 3.14.2, 3.14.4, 3.14.5 |
+| MON-01 | MFA enforced for all accounts | Platform test on identity provider (e.g. "MFA enabled for all users") | Automated | Continuous; reviewed weekly | 100% of active accounts MFA-enabled | Test history export | CC6.1 | 3.5.3 |
+| MON-02 | Full-disk encryption on endpoints | Platform endpoint agent test (e.g. "Disk encryption enabled") | Automated | Continuous; reviewed weekly | All in-scope endpoints encrypted | Test history export | CC6.1, CC6.7 | 3.13.16, 3.8.6 |
+| MON-03 | Screen lock / session timeout | Platform endpoint agent test (e.g. "Screen lock configured") | Automated | Continuous; reviewed weekly | Lock at or under 15 minutes | Test history export | CC6.1 | 3.1.10, 3.1.11 |
+| MON-04 | OS patch level on work laptop | Platform test or OS update history | Automated + manual check | Weekly | No critical updates older than 14 days | Update history screenshot | CC7.1 | 3.14.1 |
+| MON-05 | Anti-malware running and current | Platform endpoint test / Defender status | Automated | Continuous; reviewed weekly | Real-time protection on, signatures under 3 days old | Status screenshot | CC6.8 | 3.14.2, 3.14.4, 3.14.5 |
 | MON-06 | Router / Wi-Fi firmware current | Router admin page | Manual | Monthly | Latest vendor firmware, or a documented reason | Dated screenshot | CC7.1 | 3.14.1 |
 | MON-07 | IoT device firmware current (cameras, plugs) | Vendor apps | Manual | Monthly | Latest firmware on each device in the inventory | Dated screenshots, inventory update | CC7.1 | 3.14.1, 3.4.1 |
 | MON-08 | No unknown devices on the network | Router DHCP / client list compared to asset inventory | Manual | Weekly | Every client matches the inventory | Client list export, inventory diff | CC6.6, CC7.2 | 3.4.1, 3.1.1, 3.14.7 |
@@ -81,7 +81,7 @@ Pass criteria are the baseline. A result that misses the pass criteria is a defi
 | MON-10 | Joiner/mover/leaver changes processed | Platform access test / account list | Automated + manual | Monthly | No accounts for people no longer engaged | Account list export | CC6.2 | 3.1.1, 3.9.2 |
 | MON-11 | Changes logged and approved | Change log (CC8.1 crosswalk template) | Manual | Monthly | Every change in the period has an approval dated on or before deploy | Change log, sample of tickets | CC8.1 | 3.4.3, 3.4.4 |
 | MON-12 | Security log review | Endpoint and identity provider logs | Manual | Weekly | Review done; anomalies ticketed | Review note in monitoring log | CC7.2 | 3.3.1, 3.3.5, 3.14.7 |
-| MON-13 | Backups run and restore works | Backup tool | Manual | Monthly backup check; quarterly test restore | Last backup under [7] days old; restore succeeded | Backup report, restore test note | A1.2 (if Availability is added) / CC7.5 | 3.8.9 |
+| MON-13 | Backups run and restore works | Backup tool | Manual | Monthly backup check; quarterly test restore | Last backup under 7 days old; restore succeeded | Backup report, restore test note | A1.2 (if Availability is added) / CC7.5 | 3.8.9 |
 | MON-14 | Policies reviewed and acknowledged | Platform policy module / policy files | Automated + manual | Annual | Each policy reviewed within 12 months | Policy version history, acknowledgements | CC1.4, CC2.2, CC5.3 | 3.1–3.14 policy sections |
 | MON-15 | Security awareness training completed | Platform training record | Automated | Annual | Training completed within 12 months | Completion record | CC1.4, CC2.2 | 3.2.1, 3.2.2 |
 | MON-16 | Vendor review completed | CC9.2 vendor assessment | Manual | Annual | Tier 1 vendors reviewed; current SOC 2 report on file | Vendor review checklist | CC9.2 | 3.1.20 |
@@ -89,7 +89,7 @@ Pass criteria are the baseline. A result that misses the pass criteria is a defi
 | MON-18 | Risk register current | Risk register workbook | Manual | Quarterly | Ratings reviewed; new risks from monitoring added | Risk register snapshot | CC3.2, CC3.4 | 3.11.1 |
 | MON-19 | Annual self-assessment | 800-171 assessment workbook | Separate evaluation | Annual or after major change | All 110 requirements assessed | Workbook, summary memo | CC4.1 | 3.12.1 |
 
-[Replace the bracketed test names with the platform's actual test names once confirmed in the trial. Remove any row the platform does not support.]
+Test names in quotes are descriptive labels. Match them to the platform's exact test names, and drop any row the platform doesn't support.
 
 ## 5. How the frequencies were chosen
 
@@ -118,10 +118,10 @@ flowchart LR
 
 | Severity | Example | Time to fix (proposed) | Communicate to | Goes on POA&M? |
 |---|---|---|---|---|
-| Critical | MFA disabled on an admin account; malware detected; unknown device on the network that can't be identified | [24 hours] | Owner immediately; incident response per POL-02 if warranted | Only if not fixed in time |
-| High | Encryption off on an endpoint; critical patch overdue; access review late | [7 days] | Owner within 1 business day | If not fixed in time |
-| Medium | IoT firmware one release behind; change logged without prior approval | [30 days] | Monthly summary | If not fixed in time |
-| Low | Evidence filed late; log review note missing for one week | [90 days] | Monthly summary | No; tracked in the log |
+| Critical | MFA disabled on an admin account; malware detected; unknown device on the network that can't be identified | 24 hours | Owner immediately; incident response per POL-02 if warranted | Only if not fixed in time |
+| High | Encryption off on an endpoint; critical patch overdue; access review late | 7 days | Owner within 1 business day | If not fixed in time |
+| Medium | IoT firmware one release behind; change logged without prior approval | 30 days | Monthly summary | If not fixed in time |
+| Low | Evidence filed late; log review note missing for one week | 90 days | Monthly summary | No; tracked in the log |
 
 Every deficiency gets a line in the monitoring log, even if it was fixed the same day. A Type II auditor will ask for the list of exceptions and how each was closed. An empty list over twelve months looks less credible than a short list with closures.
 
@@ -146,11 +146,11 @@ These are the honest gaps for this lab. Each is covered by a manual row in Secti
 
 | Metric | Target | Source |
 |---|---|---|
-| Automated tests passing | [≥ 95%] at month end | Platform dashboard |
-| Manual checks completed on schedule | [100%] | Monitoring log |
-| Deficiencies closed within severity time frame | [≥ 90%] | Monitoring log |
-| POA&M milestones past due | [0] without a revised date | POA&M workbook |
-| Days since last full self-assessment | [≤ 365] | Assessment workbook |
+| Automated tests passing | ≥ 95% at month end | Platform dashboard |
+| Manual checks completed on schedule | 100% | Monitoring log |
+| Deficiencies closed within severity time frame | ≥ 90% | Monitoring log |
+| POA&M milestones past due | 0 without a revised date | POA&M workbook |
+| Days since last full self-assessment | ≤ 365 | Assessment workbook |
 
 **Reporting cadence:**
 
@@ -181,15 +181,15 @@ The lab has one person, so the same person runs the controls and monitors them. 
 
 1. Write down that the owner and monitor are the same person and accept the risk in the risk register.
 2. Rely on automated tests where possible, since the platform's result is not self-reported.
-3. Have a peer review the monthly summary and a sample of evidence each quarter. [Name/role if used]
-4. Have an outside reviewer do the annual separate evaluation. [If used]
+3. Have a peer review the monthly summary and a sample of evidence each quarter (not used yet).
+4. Have an outside reviewer do the annual separate evaluation (not used yet).
 
 ## 10. How an auditor would test this
 
 **SOC 2 Type II (CC4.1 / CC4.2):**
 
 1. Inspect this plan and confirm it was approved before the start of the period.
-2. Select a sample of months (for example, [2–3] months in a 6- or 12-month period) and inspect the monitoring log and monthly summary for each.
+2. Select a sample of months (for example, 2–3 months in a 6- or 12-month period) and inspect the monitoring log and monthly summary for each.
 3. For each sampled month, confirm that the scheduled checks were done on time.
 4. Select a sample of deficiencies and trace each from detection to communication to closure, within the stated time frame.
 5. Inspect evidence that the annual separate evaluation took place.
@@ -203,11 +203,11 @@ The lab has one person, so the same person runs the controls and monitors them. 
 
 | ID | Weakness | Requirement | Milestone | Target date | Status |
 |---|---|---|---|---|---|
-| POAM-MON-01 | No documented continuous monitoring plan | 3.12.3, CC4.1 | Approve this plan | [YYYY-MM-DD] | [Open] |
-| POAM-MON-02 | Platform test names and coverage not yet confirmed | 3.12.3 | Map MON-01 to MON-05 to actual platform tests | [YYYY-MM-DD] | [Open] |
-| POAM-MON-03 | IoT and router not covered by automation | 3.12.3, 3.14.1 | Run MON-06 to MON-08 for three consecutive months | [YYYY-MM-DD] | [Open] |
-| POAM-MON-04 | Monitor and control owner are the same person | CC4.1 | Choose an option from Section 9 and record it | [YYYY-MM-DD] | [Open] |
-| POAM-MON-05 | No monitoring history yet | 3.12.3, CC4.1 | Complete three months of logs and summaries | [YYYY-MM-DD] | [Open] |
+| POAM-MON-01 | No documented continuous monitoring plan | 3.12.3, CC4.1 | Approve this plan | 2027-01-15 | Open |
+| POAM-MON-02 | Platform test names and coverage not yet confirmed | 3.12.3 | Map MON-01 to MON-05 to actual platform tests | 2027-01-31 | Open |
+| POAM-MON-03 | IoT and router not covered by automation | 3.12.3, 3.14.1 | Run MON-06 to MON-08 for three consecutive months | 2027-03-31 | Open |
+| POAM-MON-04 | Monitor and control owner are the same person | CC4.1 | Choose an option from Section 9 and record it | 2027-01-31 | Open |
+| POAM-MON-05 | No monitoring history yet | 3.12.3, CC4.1 | Complete three months of logs and summaries | 2027-03-31 | Open |
 
 ---
 
