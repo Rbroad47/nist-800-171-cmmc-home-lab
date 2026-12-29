@@ -50,6 +50,8 @@ Everything else in this repo is a point-in-time snapshot. This module answers th
 
 This is a plan, not a monitoring history. Example log rows are illustrative, and thresholds, targets and POA&M dates are proposed values for this lab.
 
+Write-up: [A Green Dashboard Isn't a Monitoring Program: Mapping SOC 2 CC4 to NIST 800-171 3.12.3](https://medium.com/@rbroad47/a-green-dashboard-isnt-a-monitoring-program-mapping-soc-2-cc4-to-nist-800-171-3-12-3-daeee29b9440)
+
 ![Three layers of monitoring](images/mon-layers.png)
 
 ![Monitoring inventory excerpt](images/mon-inventory.png)
